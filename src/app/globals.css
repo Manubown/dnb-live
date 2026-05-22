@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — the source of truth for the whole app.
+   Tailwind v4 reads @theme variables and generates utilities
+   automatically (bg-canvas, text-accent-green, font-mono, etc).
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #0a0a0a;
+  --color-surface: #131312;
+  --color-surface-raised: #1a1a18;
+  --color-border: #1f1f1f;
+  --color-border-strong: #2a2a2a;
+
+  /* Foreground */
+  --color-fg: #f0f0f0;
+  --color-fg-muted: #888888;
+  --color-fg-dim: #555555;
+
+  /* Accents — urgency encoding */
+  --color-accent-green: #c5ff00; /* locked-in events, primary action */
+  --color-accent-pink: #ff2a8a; /* urgent / next-up / sold-out */
+  --color-accent-amber: #ffb000; /* edits / warnings */
+
+  /* Typography — Bricolage Grotesque for everything human-readable,
+     JetBrains Mono for data, IDs, timestamps, system chrome.
+     Both injected by next/font in layout.tsx. */
+  --font-sans: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Sharp corners by default — this is a control surface, not a card UI */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Motion */
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────────────────────── */
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  /* Mono numerals stay aligned in tabular contexts (catalog #s, times, days) */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Letter-spacing for monospace labels — bakes in the "system" feel */
+.font-mono {
+  letter-spacing: 0.04em;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent-green);
+  color: var(--color-canvas);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Motion
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.6s var(--ease-snap) infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.4s var(--ease-snap) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .fade-up {
+    animation: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Focus — keyboard accessibility without ugly browser defaults
+   ───────────────────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-green);
+  outline-offset: 2px;
+}
